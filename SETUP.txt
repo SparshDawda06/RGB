@@ -1,0 +1,44 @@
+MSI Mystic Light RGB Controller — Setup Guide
+==============================================
+
+Prerequisites
+-------------
+- Linux (tested on Ubuntu with kernel 6.8)
+- Python 3.12+
+- libhidapi-dev system package
+
+1. Install system dependency
+-----------------------------
+    sudo apt install libhidapi-dev
+
+2. Create a virtual environment
+--------------------------------
+    python3 -m venv .venv
+
+3. Activate the virtual environment
+-------------------------------------
+    source .venv/bin/activate
+
+4. Install Python dependencies
+-------------------------------
+    pip install -r requirements.txt
+
+5. Run
+------
+    # Set a color (hex) — needs root for HID access:
+    sudo .venv/bin/python3 set_color.py FF0000        # red
+    sudo .venv/bin/python3 set_color.py 00 FF 00      # green (R G B)
+    sudo .venv/bin/python3 set_color.py off            # turn off
+
+    # Or use the simpler script:
+    sudo .venv/bin/python3 rgb.py                      # turns RGB off
+
+Optional: Run without sudo (udev rule)
+----------------------------------------
+Create /etc/udev/rules.d/99-msi-mystic.rules with:
+
+    SUBSYSTEM=="hidraw", ATTRS{idVendor}=="1462", ATTRS{idProduct}=="7e06", MODE="0666"
+
+Then reload:
+
+    sudo udevadm control --reload-rules && sudo udevadm trigger
